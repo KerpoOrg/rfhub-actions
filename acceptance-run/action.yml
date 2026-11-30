@@ -17,6 +17,12 @@ inputs:
     description: Project environment slug (selects the orchestrator)
     required: false
     default: dev
+  hub-base:
+    description: >-
+      Hub control-plane base URL. Default is the public hub; in-cluster
+      runners should pass e.g. http://rfhub-hub.rfhub.svc.cluster.local:2999/hub
+    required: false
+    default: https://rfhub.kerpo.org
 outputs:
   passed:
     description: true when the acceptance report verdict is passed
@@ -39,4 +45,5 @@ runs:
         RFHUB_ENVIRONMENT: ${{ inputs.environment }}
         GIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         GIT_BRANCH: ${{ github.head_ref || github.ref_name }}
+        RFHUB_HUB_BASE: ${{ inputs.hub-base }}
       run: python3 "$GITHUB_ACTION_PATH/../rfhub.py" acceptance-run

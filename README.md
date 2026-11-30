@@ -47,5 +47,13 @@ run”.
     token: ${{ secrets.RFHUB_TOKEN }}
 ```
 
+Both acceptance actions take an optional `hub-base` input (default
+`https://rfhub.kerpo.org`). In-cluster runners should pass the internal hub
+URL instead, e.g. `http://rfhub-hub.rfhub.svc.cluster.local:2999/hub`, so the
+control plane is reached without going through Cloudflare (which blocks the
+Python urllib TLS signature on the public host, 403 Error 1010). The helper
+also honors the `RFHUB_HUB_BASE` environment variable directly; trailing
+slashes are stripped.
+
 Create the acceptance definition once in Hub (Settings → Acceptance), e.g. slug
 `pr` with wave `analysis`.

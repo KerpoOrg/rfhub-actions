@@ -9,7 +9,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-HUB = "https://rfhub.kerpo.org"
+HUB = (os.environ.get("RFHUB_HUB_BASE") or "https://rfhub.kerpo.org").rstrip("/")
 TOKEN = os.environ.get("RFHUB_TOKEN", "").strip()
 RID = os.environ.get("RFHUB_ID", "").strip()
 SHA = os.environ.get("GIT_SHA", "").strip()
